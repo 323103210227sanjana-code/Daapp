@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Library DApp</title>
+</head>
+<body>
+
+<h2>Library DApp</h2>
+
+<input type="number" id="bookId" placeholder="Book ID">
+<input type="text" id="bookName" placeholder="Book Name">
+
+<button onclick="addBook()">Add Book</button>
+<button onclick="issueBook()">Issue Book</button>
+<button onclick="returnBook()">Return Book</button>
+
+<script src="https://cdn.jsdelivr.net/npm/web3/dist/web3.min.js"></script>
+
+<script>
+let web3;
+let contract;
+
+const contractAddress = "PASTE_YOUR_CONTRACT_ADDRESS";
+const abi = PASTE_YOUR_ABI_HERE;
+
+window.onload = async () => {
+  if(window.ethereum){
+    web3 = new Web3(window.ethereum);
+    await window.ethereum.enable();
+    contract = new web3.eth.Contract(abi, contractAddress);
+  }
+};
+
+async function addBook(){
+  const id = document.getElementById("bookId").value;
+  const name = document.getElementById("bookName").value;
+  const accounts = await web3.eth.getAccounts();
+  await contract.methods.addBook(id, name).send({from: accounts[0]});
+}
+
+async function issueBook(){
+  const id = document.getElementById("bookId").value;
+  const accounts = await web3.eth.getAccounts();
+  await contract.methods.issueBook(id).send({from: accounts[0]});
+}
+
+async function returnBook(){
+  const id = document.getElementById("bookId").value;
+  const accounts = await web3.eth.getAccounts();
+  await contract.methods.returnBook(id).send({from: accounts[0]});
+}
+</script>
+
+</body>
+</html>

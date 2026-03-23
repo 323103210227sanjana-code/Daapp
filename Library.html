@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract Library {
+
+    struct Book {
+        string name;
+        bool issued;
+    }
+
+    mapping(uint => Book) public books;
+
+    function addBook(uint id, string memory name) public {
+        books[id] = Book(name, false);
+    }
+
+    function issueBook(uint id) public {
+        require(!books[id].issued, "Already issued");
+        books[id].issued = true;
+    }
+
+    function returnBook(uint id) public {
+        require(books[id].issued, "Not issued");
+        books[id].issued = false;
+    }
+}
